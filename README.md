@@ -12,14 +12,14 @@ Dự án nhận dạng giọng nói tiếng Nhật sử dụng Kotoba-Whisper-v2
 | Web và CLI | [web_asr.py](web_asr.py) · [benchmark_dev_vad.py](JAP/diagnostics/benchmark_dev_vad.py) |
 | Chuẩn bị dữ liệu và huấn luyện | [prepare_customer_pilot.py](JAP/diagnostics/prepare_customer_pilot.py) · [run_jap_train.py](run_jap_train.py) |
 
-Git chứa mã nguồn, cấu hình, test và số liệu tổng hợp. Repo private cấp quyền tải adapter qua Release. Train/test audio, transcript, kết quả theo file, log và checkpoint trung gian được bàn giao qua kho dữ liệu riêng của nhóm.
+Git chứa mã nguồn, cấu hình, test và số liệu tổng hợp. Adapter LoRA tải từ GitHub Release. Train/test audio, transcript, kết quả theo file, log và checkpoint trung gian được bàn giao qua kho dữ liệu riêng của nhóm.
 
 ## Khởi chạy từ bản clone mới
 
-Cần Python 3.12, GitHub CLI đã đăng nhập và được cấp quyền repo. Máy chạy nhận dạng cần GPU NVIDIA hỗ trợ BF16 và driver tương thích CUDA 12.8. Trên Ubuntu có thể dùng `nvidia-smi` để kiểm tra driver trước khi chạy model.
+Cần Python 3.12, Git và `curl`. Máy chạy nhận dạng cần GPU NVIDIA hỗ trợ BF16 và driver tương thích CUDA 12.8. Trên Ubuntu có thể dùng `nvidia-smi` để kiểm tra driver trước khi chạy model.
 
 ```bash
-gh repo clone hoanganh1601/japanese-asr
+git clone https://github.com/hoanganh1601/japanese-asr.git
 cd japanese-asr
 
 python3.12 -m venv .venv
@@ -36,8 +36,11 @@ Tải adapter từ Release và kiểm tra SHA-256 trước khi giải nén. Gói
 
 ```bash
 artifact_dir="$(mktemp -d)"
-gh release download v0.1.0 --repo hoanganh1601/japanese-asr \
-  --dir "$artifact_dir" --pattern 'japanese-asr-lora-v0.1.0.tar.gz*'
+release_url=https://github.com/hoanganh1601/japanese-asr/releases/download/v0.1.0
+curl -fL --retry 2 -o "$artifact_dir/japanese-asr-lora-v0.1.0.tar.gz" \
+  "$release_url/japanese-asr-lora-v0.1.0.tar.gz"
+curl -fL --retry 2 -o "$artifact_dir/japanese-asr-lora-v0.1.0.tar.gz.sha256" \
+  "$release_url/japanese-asr-lora-v0.1.0.tar.gz.sha256"
 (cd "$artifact_dir" && sha256sum -c japanese-asr-lora-v0.1.0.tar.gz.sha256) &&
   tar -xzf "$artifact_dir/japanese-asr-lora-v0.1.0.tar.gz" -C .
 ```
