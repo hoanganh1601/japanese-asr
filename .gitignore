@@ -1,0 +1,56 @@
+# Local environments and IDE state
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.vscode/
+.idea/
+.DS_Store
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+
+# Data, base models, and training outputs are provisioned separately
+/JAP/train_audio/
+/JAP/test_audio/
+/JAP/dev_vad*/
+/JAP/customer_finetune/
+/JAP/demo_catalog/
+/JAP/models/
+/JAP/checkpoints/
+/logs/
+/outputs/
+/scripts/train_100h_state_jap.json
+
+# Keep source and the aggregate benchmark summary
+/JAP/diagnostics/*
+!/JAP/diagnostics/*.py
+/JAP/benchmarks/*
+!/JAP/benchmarks/beam3_summary.json
+/README_JAP.md
+/benchmark_summary.md
+
+# Generated predictions, private audio, and model weights
+*.jsonl
+*.wav
+*.flac
+*.mp3
+*.mp4
+*.webm
+*.m4a
+*.ogg
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.zip
+*.tar
+*.tar.gz
+*.log
+*.pid

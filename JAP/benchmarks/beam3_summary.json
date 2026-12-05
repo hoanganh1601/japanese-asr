@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "model": {
+    "id": "kotoba-tech/kotoba-whisper-v2.0",
+    "revision": "7eb575277d18909a4af8a24e3ae8cce2e99794ae"
+  },
+  "adapter": {
+    "release": "v0.1.0",
+    "training_step": 2500
+  },
+  "dataset": {
+    "files": 320,
+    "files_per_category": 80
+  },
+  "inference": {
+    "num_beams": 3,
+    "chunk_sec": 14,
+    "pad_sec": 0.15,
+    "repair_repetitions": false
+  },
+  "base": {
+    "overall": {
+      "files": 320,
+      "audio_sec": 55545.96,
+      "infer_sec": 911.8,
+      "rtf": 0.0164,
+      "itn_morph_wer_pct": 12.594,
+      "itn_cer_pct": 11.388,
+      "morph_edits": {
+        "reference": 164886,
+        "substitutions": 9252,
+        "insertions": 3558,
+        "deletions": 7955
+      },
+      "char_edits": {
+        "reference": 281619,
+        "substitutions": 11645,
+        "insertions": 6179,
+        "deletions": 14246
+      }
+    },
+    "by_category": {
+      "short": {
+        "files": 80,
+        "audio_sec": 775.84,
+        "itn_morph_wer_pct": 5.645,
+        "itn_cer_pct": 4.34,
+        "rtf": 0.0272
+      },
+      "medium": {
+        "files": 80,
+        "audio_sec": 1967.44,
+        "itn_morph_wer_pct": 6.667,
+        "itn_cer_pct": 5.065,
+        "rtf": 0.0243
+      },
+      "long": {
+        "files": 80,
+        "audio_sec": 7544.57,
+        "itn_morph_wer_pct": 8.099,
+        "itn_cer_pct": 6.114,
+        "rtf": 0.0177
+      },
+      "super_long": {
+        "files": 80,
+        "audio_sec": 45258.11,
+        "itn_morph_wer_pct": 13.734,
+        "itn_cer_pct": 12.789,
+        "rtf": 0.0157
+      }
+    }
+  },
+  "lora": {
+    "overall": {
+      "files": 320,
+      "audio_sec": 55545.96,
+      "infer_sec": 1321.44,
+      "rtf": 0.0238,
+      "itn_morph_wer_pct": 10.879,
+      "itn_cer_pct": 9.743,
+      "morph_edits": {
+        "reference": 164886,
+        "substitutions": 9104,
+        "insertions": 3679,
+        "deletions": 5155
+      },
+      "char_edits": {
+        "reference": 281619,
+        "substitutions": 11638,
+        "insertions": 6434,
+        "deletions": 9367
+      }
+    },
+    "by_category": {
+      "short": {
+        "files": 80,
+        "audio_sec": 775.84,
+        "itn_morph_wer_pct": 5.324,
+        "itn_cer_pct": 4.058,
+        "rtf": 0.0433
+      },
+      "medium": {
+        "files": 80,
+        "audio_sec": 1967.44,
+        "itn_morph_wer_pct": 6.209,
+        "itn_cer_pct": 4.515,
+        "rtf": 0.036
+      },
+      "long": {
+        "files": 80,
+        "audio_sec": 7544.57,
+        "itn_morph_wer_pct": 6.821,
+        "itn_cer_pct": 5.037,
+        "rtf": 0.0264
+      },
+      "super_long": {
+        "files": 80,
+        "audio_sec": 45258.11,
+        "itn_morph_wer_pct": 11.867,
+        "itn_cer_pct": 10.963,
+        "rtf": 0.0225
+      }
+    }
+  }
+}

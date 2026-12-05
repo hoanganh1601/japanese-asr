@@ -1,0 +1,21 @@
+{
+  "language": "ja",
+  "base_model": "kotoba-tech/kotoba-whisper-v2.0",
+  "base_revision": "7eb575277d18909a4af8a24e3ae8cce2e99794ae",
+  "local_model_dir": "models/kotoba-whisper-v2.0",
+  "punctuation_inference_variant": "kotoba-tech/kotoba-whisper-v2.1",
+  "wsl2_alternative": "nvidia/parakeet-tdt_ctc-0.6b-ja",
+  "target_gpu": "NVIDIA RTX A4000 (16GB VRAM)",
+  "precision": "bf16",
+  "sample_rate": 16000,
+  "channels": 1,
+  "training": {
+    "method": "LoRA",
+    "gradient_checkpointing": true,
+    "recommended_clip_seconds": [5, 25],
+    "post_train_export": "merge LoRA -> CTranslate2 (faster-whisper FP16/INT8)"
+  },
+  "test_audio_dir": "test_audio",
+  "test_manifest": "test_audio/manifest.jsonl",
+  "train_audio_dir": "train_audio"
+}

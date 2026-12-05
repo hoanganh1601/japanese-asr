@@ -1,0 +1,16 @@
+# Direct dependencies used in the validated Linux / Python 3.12 environment.
+# Install the matching CUDA PyTorch wheel separately.
+transformers==5.24.1
+peft==0.22.0
+accelerate==1.16.0
+huggingface-hub==2.5.0
+jiwer==4.0.0
+fugashi==1.5.2
+unidic-lite==1.0.8
+soundfile==0.14.0
+av==19.0.2
+silero-vad==6.3
+onnxruntime==1.32.0
+rich==15.0.0
+numpy==2.5.5
+gradio==6.33.0
